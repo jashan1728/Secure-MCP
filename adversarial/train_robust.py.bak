@@ -1,0 +1,269 @@
+"""
+adversarial/train_robust.py
+---------------------------
+Main learnability training script — wires Mimicus, Probator and Praeceptor
+into a self-correcting robust training loop.
+
+Changes from previous version
+------------------------------
+1. VAE alternating update: after every Praeceptor sender-update step, a
+   separate vae_optimizer trains the LightVAEDecoder to reconstruct better,
+   making it a harder adversary for the next Praeceptor iteration.
+2. vae_lr added as CLI argument (default 1e-4, intentionally slower than sender).
+3. Epoch log now includes avg_vae_loss so you can watch the VAE converge.
+4. alpha default raised to 2.0 (stronger Mimicus signal).
+"""
+
+import argparse
+import logging
+import os
+import sys
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.utils.data import DataLoader
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+from receiver.decoder_model import StrongDecoderUNet
+from receiver.decoder_data  import DecoderPairDataset
+from sender.exposure        import PolynomialExposure
+
+from adversarial.mimicus    import Mimicus
+from adversarial.probator   import Probator
+from adversarial.praeceptor import Praeceptor, PraeceptorConfig
+
+
+# ---------------------------------------------------------------------------
+def build_args():
+    p = argparse.ArgumentParser(
+        description="Robust (learnable) camouflage trainer — MSCOCO layout"
+    )
+    # ── Data ──
+    p.add_argument("--clean-dir",    default="data/coco_clean")
+    p.add_argument("--encoded-dir",  default="data/coco_encoded")
+    p.add_argument("--image-size",   type=int, default=256)
+
+    # ── Models ──
+    p.add_argument("--decoder-ckpt", default="checkpoints/best_decoder.pth")
+    p.add_argument("--sender-ckpt",  default=None)
+    p.add_argument("--save-path",    default="checkpoints/robust_sender.pth")
+
+    # ── Training ──
+    p.add_argument("--epochs",     type=int,   default=100)
+    p.add_argument("--batch-size", type=int,   default=4)
+    p.add_argument("--lr",         type=float, default=5e-4,
+                   help="Sender (Praeceptor) learning rate")
+    p.add_argument("--vae-lr",     type=float, default=1e-4,
+                   help="VAE decoder learning rate (slower = more stable)")
+
+    # ── Agent hyperparameters ──
+    p.add_argument("--alpha",          type=float, default=2.0,
+                   help="Mimicus weight — raised to 2.0 for stronger imitation pressure")
+    p.add_argument("--beta",           type=float, default=0.5)
+    p.add_argument("--gamma",          type=float, default=0.8)
+    p.add_argument("--num-mutations",  type=int,   default=5)
+    p.add_argument("--risk-threshold", type=float, default=0.70)
+    p.add_argument("--use-vae",        action="store_true", default=True)
+
+    # ── Misc ──
+    p.add_argument("--eval-only",  action="store_true")
+    p.add_argument("--log-level",  default="INFO")
+
+    return p.parse_args()
+
+
+# ---------------------------------------------------------------------------
+def _load_auth_decoder(ckpt, device):
+    model = StrongDecoderUNet()
+    if os.path.isfile(ckpt):
+        model.load_state_dict(torch.load(ckpt, map_location=device))
+        logging.info("Loaded authorised decoder from '%s'", ckpt)
+    else:
+        logging.warning("Decoder checkpoint not found: '%s'", ckpt)
+    model.eval()
+    return model.to(device)
+
+
+def _load_sender(ckpt, device):
+    model = PolynomialExposure(degree=2, H=256, W=256)
+    if ckpt and os.path.isfile(ckpt):
+        model.load_state_dict(torch.load(ckpt, map_location=device))
+        logging.info("Resumed robust sender from '%s'", ckpt)
+    return model.to(device)
+
+
+# ---------------------------------------------------------------------------
+def train(args):
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    logging.info("Device: %s", device)
+
+    # ── Data ────────────────────────────────────────────────────────────────
+    dataset = DecoderPairDataset(
+        encoded_dir=args.encoded_dir,
+        target_dir=args.clean_dir,
+        image_size=args.image_size,
+    )
+    loader = DataLoader(dataset, batch_size=args.batch_size,
+                        shuffle=True, num_workers=0, pin_memory=False)
+    logging.info("Dataset: %d pairs  (encoded=%s, clean=%s)",
+                 len(dataset), args.encoded_dir, args.clean_dir)
+
+    # ── Models ──────────────────────────────────────────────────────────────
+    auth_decoder = _load_auth_decoder(args.decoder_ckpt, device)
+    sender       = _load_sender(args.sender_ckpt, device)
+
+    # ── Agents ──────────────────────────────────────────────────────────────
+    mimicus = Mimicus(
+        decoder_ckpt=args.decoder_ckpt,
+        use_vae=args.use_vae,
+        device=device,
+    ).to(device)
+
+    probator = Probator(
+        num_mutations=args.num_mutations,
+        risk_threshold=args.risk_threshold,
+        device=device,
+    ).to(device)
+
+    cfg = PraeceptorConfig(
+        alpha=args.alpha,          # 2.0 — push harder on Mimicus signal
+        beta=args.beta,
+        gamma=args.gamma,
+        lr=args.lr,
+        checkpoint_path=args.save_path,
+        image_size=args.image_size,
+    )
+    praeceptor = Praeceptor(
+        sender=sender,
+        auth_decoder=auth_decoder,
+        mimicus=mimicus,
+        probator=probator,
+        config=cfg,
+        device=device,
+    )
+
+    # ── VAE separate optimizer ───────────────────────────────────────────────
+    # Train VAE to reconstruct better → creates harder adversarial pressure
+    # on sender in the next Praeceptor step (alternating update).
+    vae_optimizer = None
+    if args.use_vae and mimicus.vae_decoder is not None:
+        vae_params = list(mimicus.vae_decoder.parameters()) + [mimicus.blend]
+        vae_optimizer = torch.optim.Adam(vae_params, lr=args.vae_lr)
+        logging.info("VAE optimizer created (lr=%.0e, params=%d)",
+                     args.vae_lr, sum(p.numel() for p in vae_params))
+
+    # ── Training loop ────────────────────────────────────────────────────────
+    for epoch in range(1, args.epochs + 1):
+        epoch_loss     = 0.0
+        epoch_vae_loss = 0.0
+        n_batches      = 0
+
+        for _enc, clean, _names in loader:
+            clean = clean.to(device)
+
+            # ── Step 1: Praeceptor updates SENDER ────────────────────────────
+            # Sender learns to make camouflage harder for Mimicus to crack.
+            metrics     = praeceptor.step(clean)
+            epoch_loss += metrics["loss"]
+
+            # ── Step 2: VAE update (alternating adversarial step) ────────────
+            # Train VAE to reconstruct better → raises the bar for sender.
+            # Sender weights are NOT updated here.
+            if vae_optimizer is not None:
+                with torch.no_grad():
+                    cam = torch.clamp(sender(clean), 0.0, 1.0)
+
+                vae_out = mimicus.vae_decoder(cam)
+                if vae_out.shape != clean.shape:
+                    vae_out = F.interpolate(vae_out, size=clean.shape[-2:],
+                                            mode="bilinear", align_corners=False)
+
+                vae_loss = F.l1_loss(vae_out, clean)   # minimise: VAE gets better
+                vae_optimizer.zero_grad()
+                vae_loss.backward()
+                vae_optimizer.step()
+                epoch_vae_loss += vae_loss.item()
+
+            n_batches += 1
+
+        avg_total = epoch_loss     / max(1, n_batches)
+        avg_vae   = epoch_vae_loss / max(1, n_batches)
+
+        logging.info(
+            "Epoch %d/%d  avg_loss=%.4f  avg_vae_loss=%.4f  "
+            "(mim=%.4f  prob=%.4f  dec=%.4f)",
+            epoch, args.epochs,
+            avg_total, avg_vae,
+            praeceptor.history[-1]["l_mimicus"],
+            praeceptor.history[-1]["l_probator"],
+            praeceptor.history[-1]["l_decoder"],
+        )
+
+    # ── Final save ────────────────────────────────────────────────────────────
+    os.makedirs(os.path.dirname(args.save_path), exist_ok=True)
+    torch.save(sender.state_dict(), args.save_path)
+    logging.info("Robust sender saved → %s", args.save_path)
+
+    evaluate(args, device, sender, auth_decoder, loader)
+
+
+# ---------------------------------------------------------------------------
+def evaluate(args, device=None, sender=None, auth_decoder=None, loader=None):
+    if device is None:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    if sender is None:
+        ckpt = getattr(args, "sender_ckpt", None) or args.save_path
+        sender = _load_sender(ckpt, device)
+    if auth_decoder is None:
+        auth_decoder = _load_auth_decoder(args.decoder_ckpt, device)
+    if loader is None:
+        dataset = DecoderPairDataset(
+            encoded_dir=args.encoded_dir,
+            target_dir=args.clean_dir,
+            image_size=args.image_size,
+        )
+        loader = DataLoader(dataset, batch_size=4, shuffle=False, num_workers=0)
+
+    probator = Probator(device=device)
+    sender.eval()
+    auth_decoder.eval()
+
+    total_risk, total_dec_l1, n_high_risk, n_batches = 0.0, 0.0, 0, 0
+
+    for _enc, clean, _names in loader:
+        clean = clean.to(device)
+        with torch.no_grad():
+            cam     = torch.clamp(sender(clean), 0.0, 1.0)
+            report  = probator.probe(cam, clean)
+            dec_out = auth_decoder(cam)
+            dec_l1  = F.l1_loss(dec_out, clean).item()
+
+        total_risk   += report["mean_risk"]
+        total_dec_l1 += dec_l1
+        n_high_risk  += int(report["high_risk"].sum().item())
+        n_batches    += 1
+
+    print("
+=== Risk Evaluation Report ===")
+    print("  Images evaluated            : %d (approx)" % (n_batches * 4))
+    print("  Mean perceptual risk        : %.4f  (threshold=%.2f)" %
+          (total_risk / n_batches, probator.risk_threshold))
+    print("  Auth-decoder L1 recon error : %.4f" % (total_dec_l1 / n_batches))
+    print("  High-risk samples detected  : %d" % n_high_risk)
+    print("================================
+")
+
+
+# ---------------------------------------------------------------------------
+if __name__ == "__main__":
+    args = build_args()
+    logging.basicConfig(
+        level=getattr(logging, args.log_level.upper(), logging.INFO),
+        format="%(asctime)s [%(levelname)s] %(message)s",
+    )
+    if args.eval_only:
+        evaluate(args)
+    else:
+        train(args)

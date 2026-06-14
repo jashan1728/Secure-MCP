@@ -1,0 +1,242 @@
+
+#################################################################
+  GENERATION 1 / 1
+#################################################################
+
+[RUN] Training + evaluating generation 1
+  $ /venv/main/bin/python adversarial/train_robust.py --clean-dir data/coco_clean --encoded-dir data/coco_encoded --image-size 256 --decoder-ckpt checkpoints/best_decoder.pth --gen-id 1 --save-dir checkpoints --eval-out-dir logs/eval_gen_001 --epochs 5 --batch-size 4 --lr 0.0005 --vae-lr 0.0001 --alpha 3.0 --beta 0.5 --gamma 0.5 --num-mutations 5 --risk-threshold 0.7 --hard-weight 5.0 --fail-percentile 20.0 --log-level INFO
+2026-04-25 12:46:03,535 [INFO] Device: cuda
+2026-04-25 12:46:03,538 [INFO] Dataset: 2000 pairs
+2026-04-25 12:46:03,816 [INFO] Loaded decoder from 'checkpoints/best_decoder.pth'
+Downloading: "https://download.pytorch.org/models/vgg16-397923af.pth" to /root/.cache/torch/hub/checkpoints/vgg16-397923af.pth
+  0%|          | 0.00/528M [00:00<?, ?B/s]  3%|▎         | 13.4M/528M [00:00<00:03, 140MB/s]  9%|▉         | 49.4M/528M [00:00<00:01, 279MB/s] 18%|█▊        | 96.8M/528M [00:00<00:01, 378MB/s] 27%|██▋       | 144M/528M [00:00<00:00, 423MB/s]  36%|███▌      | 191M/528M [00:00<00:00, 448MB/s] 45%|████▌     | 238M/528M [00:00<00:00, 463MB/s] 54%|█████▍    | 285M/528M [00:00<00:00, 472MB/s] 63%|██████▎   | 332M/528M [00:00<00:00, 479MB/s] 72%|███████▏  | 379M/528M [00:00<00:00, 483MB/s] 81%|████████  | 425M/528M [00:01<00:00, 485MB/s] 89%|████████▉ | 472M/528M [00:01<00:00, 487MB/s] 98%|█████████▊| 519M/528M [00:01<00:00, 488MB/s]100%|██████████| 528M/528M [00:01<00:00, 453MB/s]
+2026-04-25 12:46:06,803 [INFO] VAE optimiser ready (lr=1e-04)
+2026-04-25 12:46:09,729 [INFO] [Praeceptor step 10]  total=0.1941  mim=0.1117  prob=0.9999  dec=0.0584
+2026-04-25 12:46:11,851 [INFO] [Praeceptor step 20]  total=0.1824  mim=0.1146  prob=0.9995  dec=0.0527
+2026-04-25 12:46:14,033 [INFO] [Praeceptor step 30]  total=0.2109  mim=0.1070  prob=0.9998  dec=0.0637
+2026-04-25 12:46:16,151 [INFO] [Praeceptor step 40]  total=0.2821  mim=0.0822  prob=0.9999  dec=0.0575
+2026-04-25 12:46:18,349 [INFO] [Praeceptor step 50]  total=0.3127  mim=0.0705  prob=0.9982  dec=0.0505
+2026-04-25 12:46:18,357 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:46:20,453 [INFO] [Praeceptor step 60]  total=0.3177  mim=0.0689  prob=0.9982  dec=0.0505
+2026-04-25 12:46:22,637 [INFO] [Praeceptor step 70]  total=0.3172  mim=0.0684  prob=0.9994  dec=0.0452
+2026-04-25 12:46:24,751 [INFO] [Praeceptor step 80]  total=0.3229  mim=0.0664  prob=0.9989  dec=0.0454
+2026-04-25 12:46:26,931 [INFO] [Praeceptor step 90]  total=0.3256  mim=0.0660  prob=0.9974  dec=0.0497
+2026-04-25 12:46:29,035 [INFO] [Praeceptor step 100]  total=0.3694  mim=0.0537  prob=0.9993  dec=0.0615
+2026-04-25 12:46:29,036 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:46:31,136 [INFO] [Praeceptor step 110]  total=0.3341  mim=0.0645  prob=0.9986  dec=0.0563
+2026-04-25 12:46:33,420 [INFO] [Praeceptor step 120]  total=0.3268  mim=0.0677  prob=0.9992  dec=0.0606
+2026-04-25 12:46:35,650 [INFO] [Praeceptor step 130]  total=0.3402  mim=0.0627  prob=0.9994  dec=0.0570
+2026-04-25 12:46:37,756 [INFO] [Praeceptor step 140]  total=0.3353  mim=0.0644  prob=0.9984  dec=0.0584
+2026-04-25 12:46:39,951 [INFO] [Praeceptor step 150]  total=0.3447  mim=0.0604  prob=0.9984  dec=0.0535
+2026-04-25 12:46:39,953 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:46:42,136 [INFO] [Praeceptor step 160]  total=0.3623  mim=0.0529  prob=0.9972  dec=0.0446
+2026-04-25 12:46:44,253 [INFO] [Praeceptor step 170]  total=0.3649  mim=0.0511  prob=0.9845  dec=0.0521
+2026-04-25 12:46:46,534 [INFO] [Praeceptor step 180]  total=0.3045  mim=0.0717  prob=0.9826  dec=0.0566
+2026-04-25 12:46:48,653 [INFO] [Praeceptor step 190]  total=0.3630  mim=0.0527  prob=0.9951  dec=0.0471
+2026-04-25 12:46:50,753 [INFO] [Praeceptor step 200]  total=0.3220  mim=0.0667  prob=0.9847  dec=0.0598
+2026-04-25 12:46:50,754 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:46:52,920 [INFO] [Praeceptor step 210]  total=0.3445  mim=0.0574  prob=0.9928  dec=0.0403
+2026-04-25 12:46:55,050 [INFO] [Praeceptor step 220]  total=0.3352  mim=0.0573  prob=0.9653  dec=0.0490
+2026-04-25 12:46:57,154 [INFO] [Praeceptor step 230]  total=0.3250  mim=0.0590  prob=0.9564  dec=0.0478
+2026-04-25 12:46:59,352 [INFO] [Praeceptor step 240]  total=0.3228  mim=0.0583  prob=0.9458  dec=0.0497
+2026-04-25 12:47:01,527 [INFO] [Praeceptor step 250]  total=0.3288  mim=0.0558  prob=0.9429  dec=0.0496
+2026-04-25 12:47:01,528 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:47:03,559 [INFO] [Praeceptor step 260]  total=0.3294  mim=0.0491  prob=0.9069  dec=0.0464
+2026-04-25 12:47:05,851 [INFO] [Praeceptor step 270]  total=0.3295  mim=0.0537  prob=0.9333  dec=0.0480
+2026-04-25 12:47:08,065 [INFO] [Praeceptor step 280]  total=0.3225  mim=0.0542  prob=0.9222  dec=0.0480
+2026-04-25 12:47:10,365 [INFO] [Praeceptor step 290]  total=0.3234  mim=0.0507  prob=0.9033  dec=0.0477
+2026-04-25 12:47:12,552 [INFO] [Praeceptor step 300]  total=0.3159  mim=0.0546  prob=0.9062  dec=0.0534
+2026-04-25 12:47:12,553 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:47:14,651 [INFO] [Praeceptor step 310]  total=0.2784  mim=0.0569  prob=0.8380  dec=0.0602
+2026-04-25 12:47:16,711 [INFO] [Praeceptor step 320]  total=0.2402  mim=0.0607  prob=0.7791  dec=0.0654
+2026-04-25 12:47:18,821 [INFO] [Praeceptor step 330]  total=0.2638  mim=0.0561  prob=0.7959  dec=0.0681
+2026-04-25 12:47:20,951 [INFO] [Praeceptor step 340]  total=0.2513  mim=0.0641  prob=0.8220  dec=0.0652
+2026-04-25 12:47:23,131 [INFO] [Praeceptor step 350]  total=0.2617  mim=0.0617  prob=0.8394  dec=0.0543
+2026-04-25 12:47:23,132 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:47:25,151 [INFO] [Praeceptor step 360]  total=0.2622  mim=0.0554  prob=0.8019  dec=0.0550
+2026-04-25 12:47:27,322 [INFO] [Praeceptor step 370]  total=0.2190  mim=0.0638  prob=0.7564  dec=0.0646
+2026-04-25 12:47:29,420 [INFO] [Praeceptor step 380]  total=0.2108  mim=0.0604  prob=0.7060  dec=0.0779
+2026-04-25 12:47:31,652 [INFO] [Praeceptor step 390]  total=0.1825  mim=0.0617  prob=0.6585  dec=0.0768
+2026-04-25 12:47:33,722 [INFO] [Praeceptor step 400]  total=0.2445  mim=0.0623  prob=0.8006  dec=0.0622
+2026-04-25 12:47:33,723 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:47:35,811 [INFO] [Praeceptor step 410]  total=0.1847  mim=0.0675  prob=0.6962  dec=0.0781
+2026-04-25 12:47:37,945 [INFO] [Praeceptor step 420]  total=0.1929  mim=0.0636  prob=0.6857  dec=0.0816
+2026-04-25 12:47:40,139 [INFO] [Praeceptor step 430]  total=0.1753  mim=0.0662  prob=0.6657  dec=0.0817
+2026-04-25 12:47:42,223 [INFO] [Praeceptor step 440]  total=0.2171  mim=0.0564  prob=0.7099  dec=0.0627
+2026-04-25 12:47:44,334 [INFO] [Praeceptor step 450]  total=0.2158  mim=0.0491  prob=0.6690  dec=0.0571
+2026-04-25 12:47:44,335 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:47:46,532 [INFO] [Praeceptor step 460]  total=0.1620  mim=0.0599  prob=0.6000  dec=0.0833
+2026-04-25 12:47:48,743 [INFO] [Praeceptor step 470]  total=0.1123  mim=0.0745  prob=0.5761  dec=0.0955
+2026-04-25 12:47:50,851 [INFO] [Praeceptor step 480]  total=0.1297  mim=0.0687  prob=0.5854  dec=0.0860
+2026-04-25 12:47:52,957 [INFO] [Praeceptor step 490]  total=0.1528  mim=0.0706  prob=0.6466  dec=0.0824
+2026-04-25 12:47:55,235 [INFO] [Praeceptor step 500]  total=0.0876  mim=0.0804  prob=0.5589  dec=0.0987
+2026-04-25 12:47:55,236 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:47:55,240 [INFO] Epoch 1/5  loss=0.2731  vae=0.0955  mim=0.0804  prob=0.5589  dec=0.0987
+2026-04-25 12:47:57,262 [INFO] [Praeceptor step 510]  total=0.1398  mim=0.0645  prob=0.5843  dec=0.0824
+2026-04-25 12:47:59,432 [INFO] [Praeceptor step 520]  total=0.1006  mim=0.0699  prob=0.5307  dec=0.0901
+2026-04-25 12:48:01,419 [INFO] [Praeceptor step 530]  total=0.1194  mim=0.0699  prob=0.5666  dec=0.0917
+2026-04-25 12:48:03,553 [INFO] [Praeceptor step 540]  total=0.0834  mim=0.0622  prob=0.4522  dec=0.0876
+2026-04-25 12:48:05,722 [INFO] [Praeceptor step 550]  total=0.1453  mim=0.0719  prob=0.6347  dec=0.0870
+2026-04-25 12:48:05,723 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:48:07,711 [INFO] [Praeceptor step 560]  total=0.0787  mim=0.0759  prob=0.5118  dec=0.1010
+2026-04-25 12:48:09,828 [INFO] [Praeceptor step 570]  total=0.0937  mim=0.0694  prob=0.5164  dec=0.0876
+2026-04-25 12:48:11,964 [INFO] [Praeceptor step 580]  total=0.0876  mim=0.0735  prob=0.5264  dec=0.0900
+2026-04-25 12:48:14,139 [INFO] [Praeceptor step 590]  total=0.1120  mim=0.0607  prob=0.5070  dec=0.0813
+2026-04-25 12:48:16,265 [INFO] [Praeceptor step 600]  total=0.1256  mim=0.0562  prob=0.5127  dec=0.0759
+2026-04-25 12:48:16,266 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:48:18,352 [INFO] [Praeceptor step 610]  total=0.0757  mim=0.0729  prob=0.4893  dec=0.0995
+2026-04-25 12:48:20,459 [INFO] [Praeceptor step 620]  total=0.0513  mim=0.0787  prob=0.4708  dec=0.1039
+2026-04-25 12:48:22,611 [INFO] [Praeceptor step 630]  total=0.1254  mim=0.0576  prob=0.5172  dec=0.0794
+2026-04-25 12:48:24,655 [INFO] [Praeceptor step 640]  total=0.0632  mim=0.0707  prob=0.4588  dec=0.0920
+2026-04-25 12:48:26,751 [INFO] [Praeceptor step 650]  total=0.0565  mim=0.0667  prob=0.4226  dec=0.0904
+2026-04-25 12:48:26,752 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:48:28,754 [INFO] [Praeceptor step 660]  total=0.0835  mim=0.0605  prob=0.4507  dec=0.0794
+2026-04-25 12:48:30,951 [INFO] [Praeceptor step 670]  total=0.0721  mim=0.0631  prob=0.4404  dec=0.0822
+2026-04-25 12:48:33,153 [INFO] [Praeceptor step 680]  total=0.0712  mim=0.0659  prob=0.4495  dec=0.0883
+2026-04-25 12:48:35,252 [INFO] [Praeceptor step 690]  total=0.0547  mim=0.0736  prob=0.4546  dec=0.0964
+2026-04-25 12:48:37,419 [INFO] [Praeceptor step 700]  total=0.0443  mim=0.0727  prob=0.4287  dec=0.0958
+2026-04-25 12:48:37,420 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:48:39,552 [INFO] [Praeceptor step 710]  total=-0.0084  mim=0.0744  prob=0.3224  dec=0.1070
+2026-04-25 12:48:41,753 [INFO] [Praeceptor step 720]  total=0.0507  mim=0.0699  prob=0.4325  dec=0.0882
+2026-04-25 12:48:43,932 [INFO] [Praeceptor step 730]  total=0.0286  mim=0.0848  prob=0.4614  dec=0.1044
+2026-04-25 12:48:46,222 [INFO] [Praeceptor step 740]  total=0.0076  mim=0.0798  prob=0.3817  dec=0.1126
+2026-04-25 12:48:48,322 [INFO] [Praeceptor step 750]  total=0.0025  mim=0.0759  prob=0.3579  dec=0.1024
+2026-04-25 12:48:48,323 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:48:50,539 [INFO] [Praeceptor step 760]  total=-0.0057  mim=0.0779  prob=0.3475  dec=0.1089
+2026-04-25 12:48:52,720 [INFO] [Praeceptor step 770]  total=-0.0223  mim=0.0879  prob=0.3606  dec=0.1219
+2026-04-25 12:48:54,921 [INFO] [Praeceptor step 780]  total=0.0228  mim=0.0777  prob=0.4073  dec=0.1047
+2026-04-25 12:48:57,121 [INFO] [Praeceptor step 790]  total=-0.0508  mim=0.0863  prob=0.2921  dec=0.1240
+2026-04-25 12:48:59,258 [INFO] [Praeceptor step 800]  total=-0.0370  mim=0.0840  prob=0.3159  dec=0.1142
+2026-04-25 12:48:59,259 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:49:01,431 [INFO] [Praeceptor step 810]  total=-0.0053  mim=0.0822  prob=0.3680  dec=0.1149
+2026-04-25 12:49:03,552 [INFO] [Praeceptor step 820]  total=0.0230  mim=0.0885  prob=0.4694  dec=0.1079
+2026-04-25 12:49:05,751 [INFO] [Praeceptor step 830]  total=0.0211  mim=0.0730  prob=0.3763  dec=0.1037
+2026-04-25 12:49:08,026 [INFO] [Praeceptor step 840]  total=-0.0256  mim=0.0853  prob=0.3390  dec=0.1219
+2026-04-25 12:49:10,236 [INFO] [Praeceptor step 850]  total=-0.0054  mim=0.0820  prob=0.3630  dec=0.1180
+2026-04-25 12:49:10,237 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:49:12,420 [INFO] [Praeceptor step 860]  total=0.0132  mim=0.0694  prob=0.3442  dec=0.0990
+2026-04-25 12:49:14,520 [INFO] [Praeceptor step 870]  total=-0.0473  mim=0.0875  prob=0.3026  dec=0.1275
+2026-04-25 12:49:16,657 [INFO] [Praeceptor step 880]  total=-0.0146  mim=0.0736  prob=0.3132  dec=0.0995
+2026-04-25 12:49:18,851 [INFO] [Praeceptor step 890]  total=-0.0526  mim=0.0989  prob=0.3472  dec=0.1408
+2026-04-25 12:49:21,053 [INFO] [Praeceptor step 900]  total=-0.0380  mim=0.0802  prob=0.2885  dec=0.1168
+2026-04-25 12:49:21,054 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:49:23,162 [INFO] [Praeceptor step 910]  total=-0.0765  mim=0.1044  prob=0.3208  dec=0.1525
+2026-04-25 12:49:25,221 [INFO] [Praeceptor step 920]  total=-0.0521  mim=0.0963  prob=0.3404  dec=0.1333
+2026-04-25 12:49:27,353 [INFO] [Praeceptor step 930]  total=-0.0411  mim=0.0866  prob=0.3126  dec=0.1251
+2026-04-25 12:49:29,549 [INFO] [Praeceptor step 940]  total=-0.0542  mim=0.0898  prob=0.3022  dec=0.1280
+2026-04-25 12:49:31,711 [INFO] [Praeceptor step 950]  total=-0.1159  mim=0.1132  prob=0.2794  dec=0.1679
+2026-04-25 12:49:31,712 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:49:33,833 [INFO] [Praeceptor step 960]  total=-0.0760  mim=0.0922  prob=0.2708  dec=0.1303
+2026-04-25 12:49:35,951 [INFO] [Praeceptor step 970]  total=-0.1277  mim=0.1126  prob=0.2466  dec=0.1735
+2026-04-25 12:49:38,128 [INFO] [Praeceptor step 980]  total=-0.0490  mim=0.0883  prob=0.3096  dec=0.1221
+2026-04-25 12:49:40,251 [INFO] [Praeceptor step 990]  total=-0.0694  mim=0.1021  prob=0.3305  dec=0.1433
+2026-04-25 12:49:42,425 [INFO] [Praeceptor step 1000]  total=-0.0348  mim=0.0900  prob=0.3418  dec=0.1282
+2026-04-25 12:49:42,426 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:49:42,430 [INFO] Epoch 2/5  loss=0.0206  vae=0.0563  mim=0.0900  prob=0.3418  dec=0.1282
+2026-04-25 12:49:44,651 [INFO] [Praeceptor step 1010]  total=-0.0407  mim=0.0852  prob=0.3053  dec=0.1242
+2026-04-25 12:49:46,856 [INFO] [Praeceptor step 1020]  total=-0.0776  mim=0.0964  prob=0.2801  dec=0.1432
+2026-04-25 12:49:49,020 [INFO] [Praeceptor step 1030]  total=-0.1106  mim=0.1048  prob=0.2437  dec=0.1642
+2026-04-25 12:49:51,254 [INFO] [Praeceptor step 1040]  total=-0.1054  mim=0.1062  prob=0.2732  dec=0.1534
+2026-04-25 12:49:53,430 [INFO] [Praeceptor step 1050]  total=-0.0787  mim=0.0989  prob=0.2933  dec=0.1426
+2026-04-25 12:49:53,431 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:49:55,631 [INFO] [Praeceptor step 1060]  total=-0.1064  mim=0.1028  prob=0.2491  dec=0.1550
+2026-04-25 12:49:57,749 [INFO] [Praeceptor step 1070]  total=-0.1196  mim=0.1171  prob=0.2950  dec=0.1685
+2026-04-25 12:49:59,954 [INFO] [Praeceptor step 1080]  total=-0.1111  mim=0.1027  prob=0.2400  dec=0.1542
+2026-04-25 12:50:02,055 [INFO] [Praeceptor step 1090]  total=-0.1040  mim=0.1103  prob=0.2930  dec=0.1607
+2026-04-25 12:50:04,252 [INFO] [Praeceptor step 1100]  total=-0.0949  mim=0.1044  prob=0.2807  dec=0.1559
+2026-04-25 12:50:04,253 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:50:06,260 [INFO] [Praeceptor step 1110]  total=-0.1035  mim=0.0988  prob=0.2274  dec=0.1587
+2026-04-25 12:50:08,445 [INFO] [Praeceptor step 1120]  total=-0.1016  mim=0.1051  prob=0.2643  dec=0.1630
+2026-04-25 12:50:10,554 [INFO] [Praeceptor step 1130]  total=-0.1594  mim=0.1210  prob=0.2293  dec=0.1782
+2026-04-25 12:50:12,654 [INFO] [Praeceptor step 1140]  total=-0.1233  mim=0.1095  prob=0.2447  dec=0.1660
+2026-04-25 12:50:14,830 [INFO] [Praeceptor step 1150]  total=-0.1475  mim=0.1154  prob=0.2229  dec=0.1747
+2026-04-25 12:50:14,831 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:50:17,053 [INFO] [Praeceptor step 1160]  total=-0.0858  mim=0.1133  prob=0.3462  dec=0.1622
+2026-04-25 12:50:19,311 [INFO] [Praeceptor step 1170]  total=-0.1253  mim=0.1162  prob=0.2729  dec=0.1735
+2026-04-25 12:50:21,437 [INFO] [Praeceptor step 1180]  total=-0.1774  mim=0.1389  prob=0.2726  dec=0.2057
+2026-04-25 12:50:23,632 [INFO] [Praeceptor step 1190]  total=-0.1587  mim=0.1180  prob=0.2094  dec=0.1812
+2026-04-25 12:50:25,757 [INFO] [Praeceptor step 1200]  total=-0.1126  mim=0.1088  prob=0.2633  dec=0.1641
+2026-04-25 12:50:25,758 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:50:27,853 [INFO] [Praeceptor step 1210]  total=-0.0338  mim=0.0913  prob=0.3509  dec=0.1293
+2026-04-25 12:50:30,019 [INFO] [Praeceptor step 1220]  total=-0.1600  mim=0.1162  prob=0.2009  dec=0.1763
+2026-04-25 12:50:32,151 [INFO] [Praeceptor step 1230]  total=-0.1111  mim=0.1108  prob=0.2795  dec=0.1630
+2026-04-25 12:50:34,222 [INFO] [Praeceptor step 1240]  total=-0.0453  mim=0.0839  prob=0.2913  dec=0.1218
+2026-04-25 12:50:36,320 [INFO] [Praeceptor step 1250]  total=-0.1405  mim=0.1239  prob=0.2802  dec=0.1821
+2026-04-25 12:50:36,321 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:50:38,442 [INFO] [Praeceptor step 1260]  total=-0.1114  mim=0.1077  prob=0.2602  dec=0.1630
+2026-04-25 12:50:40,558 [INFO] [Praeceptor step 1270]  total=-0.0609  mim=0.0910  prob=0.2903  dec=0.1336
+2026-04-25 12:50:42,812 [INFO] [Praeceptor step 1280]  total=-0.1040  mim=0.1079  prob=0.2768  dec=0.1626
+2026-04-25 12:50:44,920 [INFO] [Praeceptor step 1290]  total=-0.2513  mim=0.1529  prob=0.1785  dec=0.2365
+2026-04-25 12:50:47,050 [INFO] [Praeceptor step 1300]  total=-0.1905  mim=0.1337  prob=0.2143  dec=0.2067
+2026-04-25 12:50:47,051 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:50:49,226 [INFO] [Praeceptor step 1310]  total=-0.2553  mim=0.1673  prob=0.2465  dec=0.2469
+2026-04-25 12:50:51,359 [INFO] [Praeceptor step 1320]  total=-0.1206  mim=0.1090  prob=0.2516  dec=0.1612
+2026-04-25 12:50:53,521 [INFO] [Praeceptor step 1330]  total=-0.0772  mim=0.0975  prob=0.2892  dec=0.1415
+2026-04-25 12:50:55,637 [INFO] [Praeceptor step 1340]  total=-0.1310  mim=0.1184  prob=0.2623  dec=0.1862
+2026-04-25 12:50:57,655 [INFO] [Praeceptor step 1350]  total=-0.1354  mim=0.1298  prob=0.3174  dec=0.1903
+2026-04-25 12:50:57,656 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:50:59,849 [INFO] [Praeceptor step 1360]  total=-0.1507  mim=0.1209  prob=0.2364  dec=0.1873
+2026-04-25 12:51:02,149 [INFO] [Praeceptor step 1370]  total=-0.1985  mim=0.1457  prob=0.2547  dec=0.2228
+2026-04-25 12:51:04,321 [INFO] [Praeceptor step 1380]  total=-0.1846  mim=0.1334  prob=0.2270  dec=0.2043
+2026-04-25 12:51:06,553 [INFO] [Praeceptor step 1390]  total=-0.2365  mim=0.1430  prob=0.1643  dec=0.2211
+2026-04-25 12:51:08,853 [INFO] [Praeceptor step 1400]  total=-0.2523  mim=0.1648  prob=0.2321  dec=0.2519
+2026-04-25 12:51:08,854 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:51:11,152 [INFO] [Praeceptor step 1410]  total=-0.1466  mim=0.1141  prob=0.2173  dec=0.1741
+2026-04-25 12:51:13,253 [INFO] [Praeceptor step 1420]  total=-0.1459  mim=0.1181  prob=0.2370  dec=0.1795
+2026-04-25 12:51:15,451 [INFO] [Praeceptor step 1430]  total=-0.1866  mim=0.1423  prob=0.2626  dec=0.2182
+2026-04-25 12:51:17,652 [INFO] [Praeceptor step 1440]  total=-0.2557  mim=0.1668  prob=0.2312  dec=0.2581
+2026-04-25 12:51:19,828 [INFO] [Praeceptor step 1450]  total=-0.0736  mim=0.1053  prob=0.3224  dec=0.1622
+2026-04-25 12:51:19,829 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:51:21,937 [INFO] [Praeceptor step 1460]  total=-0.1213  mim=0.1060  prob=0.2249  dec=0.1687
+2026-04-25 12:51:24,036 [INFO] [Praeceptor step 1470]  total=-0.2160  mim=0.1494  prob=0.2386  dec=0.2257
+2026-04-25 12:51:26,253 [INFO] [Praeceptor step 1480]  total=-0.2027  mim=0.1476  prob=0.2528  dec=0.2273
+2026-04-25 12:51:28,456 [INFO] [Praeceptor step 1490]  total=-0.2310  mim=0.1577  prob=0.2461  dec=0.2384
+2026-04-25 12:51:30,553 [INFO] [Praeceptor step 1500]  total=-0.1340  mim=0.1263  prob=0.2979  dec=0.1920
+2026-04-25 12:51:30,554 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:51:30,557 [INFO] Epoch 3/5  loss=-0.1327  vae=0.0517  mim=0.1263  prob=0.2979  dec=0.1920
+2026-04-25 12:51:32,751 [INFO] [Praeceptor step 1510]  total=-0.1844  mim=0.1385  prob=0.2487  dec=0.2133
+2026-04-25 12:51:34,855 [INFO] [Praeceptor step 1520]  total=-0.2678  mim=0.1690  prob=0.2152  dec=0.2635
+2026-04-25 12:51:37,120 [INFO] [Praeceptor step 1530]  total=-0.1565  mim=0.1324  prob=0.2843  dec=0.1973
+2026-04-25 12:51:39,334 [INFO] [Praeceptor step 1540]  total=-0.2301  mim=0.1531  prob=0.2218  dec=0.2368
+2026-04-25 12:51:41,353 [INFO] [Praeceptor step 1550]  total=-0.1487  mim=0.1195  prob=0.2305  dec=0.1888
+2026-04-25 12:51:41,354 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:51:43,553 [INFO] [Praeceptor step 1560]  total=-0.2196  mim=0.1598  prob=0.2750  dec=0.2444
+2026-04-25 12:51:45,752 [INFO] [Praeceptor step 1570]  total=-0.1932  mim=0.1414  prob=0.2449  dec=0.2173
+2026-04-25 12:51:48,019 [INFO] [Praeceptor step 1580]  total=-0.2202  mim=0.1505  prob=0.2345  dec=0.2280
+2026-04-25 12:51:50,132 [INFO] [Praeceptor step 1590]  total=-0.1913  mim=0.1414  prob=0.2443  dec=0.2217
+2026-04-25 12:51:52,220 [INFO] [Praeceptor step 1600]  total=-0.2531  mim=0.1554  prob=0.1781  dec=0.2483
+2026-04-25 12:51:52,221 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:51:54,319 [INFO] [Praeceptor step 1610]  total=-0.2337  mim=0.1609  prob=0.2489  dec=0.2489
+2026-04-25 12:51:56,538 [INFO] [Praeceptor step 1620]  total=-0.2321  mim=0.1579  prob=0.2387  dec=0.2446
+2026-04-25 12:51:58,530 [INFO] [Praeceptor step 1630]  total=-0.1659  mim=0.1261  prob=0.2326  dec=0.1925
+2026-04-25 12:52:00,639 [INFO] [Praeceptor step 1640]  total=-0.2664  mim=0.1628  prob=0.1931  dec=0.2512
+2026-04-25 12:52:02,821 [INFO] [Praeceptor step 1650]  total=-0.2424  mim=0.1633  prob=0.2395  dec=0.2552
+2026-04-25 12:52:02,822 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:52:04,953 [INFO] [Praeceptor step 1660]  total=-0.2537  mim=0.1661  prob=0.2317  dec=0.2574
+2026-04-25 12:52:07,248 [INFO] [Praeceptor step 1670]  total=-0.3832  mim=0.2148  prob=0.1837  dec=0.3386
+2026-04-25 12:52:09,437 [INFO] [Praeceptor step 1680]  total=-0.2132  mim=0.1434  prob=0.2083  dec=0.2256
+2026-04-25 12:52:11,645 [INFO] [Praeceptor step 1690]  total=-0.3300  mim=0.1918  prob=0.1862  dec=0.3044
+2026-04-25 12:52:13,757 [INFO] [Praeceptor step 1700]  total=-0.1557  mim=0.1262  prob=0.2491  dec=0.1967
+2026-04-25 12:52:13,758 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:52:15,953 [INFO] [Praeceptor step 1710]  total=-0.2266  mim=0.1557  prob=0.2344  dec=0.2467
+2026-04-25 12:52:18,058 [INFO] [Praeceptor step 1720]  total=-0.2255  mim=0.1538  prob=0.2340  dec=0.2374
+2026-04-25 12:52:20,320 [INFO] [Praeceptor step 1730]  total=-0.3309  mim=0.1955  prob=0.2042  dec=0.3067
+2026-04-25 12:52:22,453 [INFO] [Praeceptor step 1740]  total=-0.2185  mim=0.1529  prob=0.2401  dec=0.2401
+2026-04-25 12:52:24,650 [INFO] [Praeceptor step 1750]  total=-0.2871  mim=0.1751  prob=0.2024  dec=0.2739
+2026-04-25 12:52:24,651 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:52:26,756 [INFO] [Praeceptor step 1760]  total=-0.2532  mim=0.1605  prob=0.2065  dec=0.2499
+2026-04-25 12:52:28,851 [INFO] [Praeceptor step 1770]  total=-0.2361  mim=0.1554  prob=0.2136  dec=0.2464
+2026-04-25 12:52:30,954 [INFO] [Praeceptor step 1780]  total=-0.2353  mim=0.1617  prob=0.2488  dec=0.2507
+2026-04-25 12:52:33,053 [INFO] [Praeceptor step 1790]  total=-0.2990  mim=0.1842  prob=0.2196  dec=0.2873
+2026-04-25 12:52:35,158 [INFO] [Praeceptor step 1800]  total=-0.1710  mim=0.1302  prob=0.2335  dec=0.2056
+2026-04-25 12:52:35,159 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:52:37,258 [INFO] [Praeceptor step 1810]  total=-0.2707  mim=0.1677  prob=0.1991  dec=0.2656
+2026-04-25 12:52:39,452 [INFO] [Praeceptor step 1820]  total=-0.2921  mim=0.1763  prob=0.1954  dec=0.2781
+2026-04-25 12:52:41,636 [INFO] [Praeceptor step 1830]  total=-0.2910  mim=0.1792  prob=0.2151  dec=0.2777
+2026-04-25 12:52:43,761 [INFO] [Praeceptor step 1840]  total=-0.3189  mim=0.1975  prob=0.2411  dec=0.3063
+2026-04-25 12:52:45,948 [INFO] [Praeceptor step 1850]  total=-0.2536  mim=0.1684  prob=0.2421  dec=0.2611
+2026-04-25 12:52:45,949 [INFO] Checkpointed robust sender → checkpoints/gen_001_sender.pth
+2026-04-25 12:52:48,121 [INFO] [Praeceptor step 1860]  total=-0.2822  mim=0.1743  prob=0.2100  dec=0.2711
+2026-04-25 12:52:50,211 [INFO] [Praeceptor step 1870]  total=-0.2909  mim=0.1880  prob=0.2539  dec=0.2924
+2026-04-25 12:52:52,311 [INFO] [Praeceptor step 1880]  total=-0.2813  mim=0.1770  prob=0.2203  dec=0.2790
+2026-04-25 12:52:54,455 [INFO] [Praeceptor step 1890]  total=-0.2591  mim=0.1670  prob=0.2213  dec=0.2625

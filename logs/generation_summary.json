@@ -1,0 +1,74 @@
+[
+  {
+    "generation": 1,
+    "n_images": 2000,
+    "mean_risk": 0.537337,
+    "mean_dec_l1": 0.067327,
+    "mean_ssim_proxy": 0.227851,
+    "n_high_risk": 0,
+    "risk_threshold": 0.7
+  },
+  {
+    "generation": 2,
+    "n_images": 2000,
+    "mean_risk": 0.517936,
+    "mean_dec_l1": 0.054123,
+    "mean_ssim_proxy": 0.250845,
+    "n_high_risk": 0,
+    "risk_threshold": 0.7
+  },
+  {
+    "generation": 3,
+    "n_images": 2000,
+    "mean_risk": 0.513821,
+    "mean_dec_l1": 0.052543,
+    "mean_ssim_proxy": 0.284064,
+    "n_high_risk": 0,
+    "risk_threshold": 0.7
+  },
+  {
+    "generation": 4,
+    "n_images": 2000,
+    "mean_risk": 0.423703,
+    "mean_dec_l1": 0.048367,
+    "mean_ssim_proxy": 0.268241,
+    "n_high_risk": 0,
+    "risk_threshold": 0.7
+  },
+  {
+    "generation": 5,
+    "n_images": 2000,
+    "mean_risk": 0.499294,
+    "mean_dec_l1": 0.045601,
+    "mean_ssim_proxy": 0.27211,
+    "n_high_risk": 0,
+    "risk_threshold": 0.7
+  },
+  {
+    "generation": 6,
+    "n_images": 2000,
+    "mean_risk": 0.53418,
+    "mean_dec_l1": 0.045179,
+    "mean_ssim_proxy": 0.253038,
+    "n_high_risk": 0,
+    "risk_threshold": 0.7
+  },
+  {
+    "generation": 7,
+    "n_images": 2000,
+    "mean_risk": 0.402472,
+    "mean_dec_l1": 0.105478,
+    "mean_ssim_proxy": 0.463103,
+    "n_high_risk": 0,
+    "risk_threshold": 0.7
+  },
+  {
+    "generation": 8,
+    "n_images": 2000,
+    "mean_risk": 0.457484,
+    "mean_dec_l1": 0.047827,
+    "mean_ssim_proxy": 0.252367,
+    "n_high_risk": 0,
+    "risk_threshold": 0.7
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "generation": 8,
+  "n_images": 2000,
+  "mean_risk": 0.457484,
+  "mean_dec_l1": 0.047827,
+  "mean_ssim_proxy": 0.252367,
+  "n_high_risk": 0,
+  "risk_threshold": 0.7
+}

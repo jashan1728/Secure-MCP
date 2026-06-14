@@ -1,0 +1,25 @@
+# ============================================================
+#  camouflage-project / requirements.txt
+#  Tested: Python 3.10 | CUDA 11.8 / 12.1
+# ============================================================
+
+# ── Core deep learning ──────────────────────────────────────
+torch>=2.1.0
+torchvision>=0.16.0          # VGG-16 (Probator), transforms, datasets
+
+# ── Image I/O ───────────────────────────────────────────────
+Pillow>=10.0.0               # load / save images in sender & receiver
+
+# ── Numerical ───────────────────────────────────────────────
+numpy>=1.24.0                # array ops, intermediate frame handling
+
+# ── Progress & logging ──────────────────────────────────────
+tqdm>=4.66.0                 # progress bars in training loops
+
+
+#HOW TO INSTALL
+# Step 1: install PyTorch with CUDA support first
+#pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+# Step 2: install everything else from requirements.txt
+#pip install -r requirements.txt
